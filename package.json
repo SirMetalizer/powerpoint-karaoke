@@ -1,0 +1,11 @@
+{
+  "name": "powerpoint-karaoke",
+  "version": "1.0.0",
+  "description": "An interactive, dynamic PowerPoint Karaoke game with charts, Web Audio, and scoring.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Antigravity",
+  "license": "ISC"
+}

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberPresenter - PowerPoint-Karaoke Stegreifspiel</title>
+  <meta name="description" content="Ein interaktives, erstklassiges PowerPoint-Karaoke-Stegreifspiel. Generiere spontan absurde Foliensätze mit lustigen Diagrammen, Zitaten, Stichpunkten und Herausforderungen. Perfekt für Teambuilding und Partys!">
+  <meta name="author" content="Antigravity Coding Assistant">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Konfetti Canvas Overlay -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <div class="logo-icon">⚡</div>
+      CyberPresenter <span>PowerPoint-Karaoke</span>
+    </div>
+    <div id="game-status-pill" style="font-size: 0.85rem; padding: 0.4rem 1rem; border-radius: 50px; background: rgba(0, 240, 255, 0.1); border: 1px solid rgba(0, 240, 255, 0.2); color: var(--secondary); font-weight: 600;">
+      Party-Edition
+    </div>
+  </header>
+
+  <!-- Hauptcontainer der Ansichten -->
+  <main>
+    
+    <!-- 1. LOBBY VIEW -->
+    <section id="view-lobby" class="view-container active">
+      <div class="panel">
+        <h1>Willkommen bei PowerPoint-Karaoke</h1>
+        <p class="subtitle">Bereite dich darauf vor, die überzeugendste Präsentation deines Lebens zu halten – über ein Thema, von dem du noch nie gehört hast, mit Folien, die du noch nie gesehen hast.</p>
+        
+        <div class="lobby-grid">
+          
+          <!-- Linke Seite: Spieler-Verwaltung -->
+          <div class="player-list-box">
+            <h2>Vortragende</h2>
+            <p class="subtitle" style="margin-bottom: 1rem;">Füge die Spieler hinzu, die sich auf die Bühne wagen.</p>
+            
+            <div class="add-player-form">
+              <input type="text" id="player-name-input" class="input-text" placeholder="Spielername eingeben..." maxlength="20">
+              <button id="add-player-btn" class="btn btn-secondary">Hinzufügen</button>
+            </div>
+            
+            <div class="player-cards" id="player-cards">
+              <!-- Wird dynamisch per JS befüllt -->
+            </div>
+          </div>
+          
+          <!-- Rechte Seite: Spieleinstellungen -->
+          <div class="settings-box">
+            <h2>Präsentationseinstellungen</h2>
+            <p class="subtitle" style="margin-bottom: 1rem;">Passe die Parameter deines Folienstapels an.</p>
+            
+            <div class="form-group">
+              <label for="category-selector">Kategorie auswählen</label>
+              <div class="categories-grid" id="lobby-categories-grid">
+                <div class="category-option selected" data-category="corporate">
+                  <h4>Corporate-Synergie</h4>
+                  <p>Paradigmenwechsel nutzen, um tief hängende Früchte zu optimieren.</p>
+                </div>
+                <div class="category-option" data-category="science">
+                  <h4>Quantenchaos</h4>
+                  <p>Absurde Wissenschaft, Quantenwaschmaschinen und Schwarze Löcher.</p>
+                </div>
+                <div class="category-option" data-category="conspiracy">
+                  <h4>Was IHNEN verschwiegen wird!</h4>
+                  <p>Aufdeckung städtischer Schlagloch-Portale, Tauben-Akkus und Echsenmenschen.</p>
+                </div>
+                <div class="category-option" data-category="struggles">
+                  <h4>Alltagskämpfe</h4>
+                  <p>Die Krise der Abendessenswahl und das Falten von Spannbettlaken.</p>
+                </div>
+                <div class="category-option" data-category="ai">
+                  <h4>KI-Hype &amp; Internet-Mythen</h4>
+                  <p>Prompten, Halluzinationen und die Weltherrschaft der Kaffeemaschine.</p>
+                </div>
+                <div class="category-option" data-category="lifehacks">
+                  <h4>Absurde Lifehacks &amp; Überleben</h4>
+                  <p>Reparaturen mit Heißkleber und Überlebenstaktiken im Büro.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+              <label>Kategorie-Modus im Turnier</label>
+              <div class="category-mode-selectors" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem; margin-top: 0.5rem;">
+                <label class="btn-check-label">
+                  <input type="radio" name="category-mode" value="consistent" checked style="display: none;">
+                  <div class="btn-check-inner">Einheitlich</div>
+                </label>
+                <label class="btn-check-label">
+                  <input type="radio" name="category-mode" value="random">
+                  <div class="btn-check-inner">Zufällig</div>
+                </label>
+                <label class="btn-check-label">
+                  <input type="radio" name="category-mode" value="selectable">
+                  <div class="btn-check-inner">Wählbar</div>
+                </label>
+              </div>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+              <div class="form-group">
+                <label for="slide-count-select">Folien pro Deck</label>
+                <select id="slide-count-select" class="select-input">
+                  <option value="3">3 Folien (Kurz &amp; Knackig)</option>
+                  <option value="4">4 Folien (Standard)</option>
+                  <option value="5" selected>5 Folien (Empfohlen)</option>
+                  <option value="6">6 Folien (Herausforderung)</option>
+                  <option value="7">7 Folien (Marathon)</option>
+                  <option value="8">8 Folien (Ausdauer)</option>
+                  <option value="10">10 Folien (Echtes Hearing)</option>
+                  <option value="12">12 Folien (Vorstands-Präsentation)</option>
+                  <option value="15">15 Folien (Keynote Speaker)</option>
+                  <option value="20">20 Folien (Akademischer Endgegner)</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="slide-duration-select">Sekunden pro Folie</label>
+                <select id="slide-duration-select" class="select-input">
+                  <option value="20">20 Sekunden (Express)</option>
+                  <option value="30">30 Sekunden (Schnell)</option>
+                  <option value="45" selected>45 Sekunden (Perfekt)</option>
+                  <option value="60">60 Sekunden (Detailliert)</option>
+                  <option value="90">90 Sekunden (Akademisch)</option>
+                </select>
+              </div>
+            </div>
+            
+            <button id="start-game-btn" class="btn btn-primary" style="margin-top: 1rem; width: 100%; height: 50px; font-size: 1.15rem;">
+              ⚡ Turnier starten ⚡
+            </button>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.5 PRE-START / TRANSITION VIEW -->
+    <section id="view-prestart" class="view-container">
+      <div class="panel prestart-container" style="max-width: 600px; margin: 2rem auto; text-align: center; padding: 2.5rem;">
+        <h1 style="color: var(--secondary); font-size: 2.2rem; margin-bottom: 0.5rem; text-shadow: 0 0 15px var(--secondary-glow);">Bereit machen!</h1>
+        <p class="subtitle" style="font-size: 1.05rem; margin-bottom: 2rem;">Der nächste Vortragende betritt gleich die Bühne.</p>
+        
+        <div class="prestart-card" style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);">
+          <div style="font-size: 1rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.5rem;">Referent</div>
+          <div id="prestart-player-name" style="font-size: 2.6rem; font-weight: 800; color: #fff; text-shadow: 0 0 12px var(--primary-glow); margin-bottom: 1.5rem;">Alex</div>
+          
+          <div id="prestart-category-info-box">
+            <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.3rem;">Zugewiesene Kategorie:</div>
+            <div id="prestart-category-name" style="font-size: 1.5rem; font-weight: 700; color: var(--accent); text-shadow: 0 0 10px rgba(0, 240, 255, 0.3); margin-bottom: 1.25rem;">Corporate-Synergie</div>
+            
+            <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.3rem;">Dein Vortragsthema:</div>
+            <div id="prestart-topic-name" style="font-size: 1.9rem; font-weight: 800; color: #fff; text-shadow: 0 0 12px var(--secondary-glow);">Agile &amp; Scrum-Mythen</div>
+          </div>
+
+          <div id="prestart-category-selection-box" style="display: none;">
+            <div style="font-size: 1rem; color: var(--text-muted); margin-bottom: 1.25rem; font-weight: 600;">Wähle deine Kategorie:</div>
+            <div class="prestart-categories-grid" id="prestart-categories-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.5rem;">
+              <!-- Wird dynamisch befüllt -->
+            </div>
+            
+            <div id="prestart-selectable-topic-box" style="margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.08);">
+              <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.3rem;">Dein Vortragsthema:</div>
+              <div id="prestart-selectable-topic-name" style="font-size: 1.9rem; font-weight: 800; color: #fff; text-shadow: 0 0 12px var(--secondary-glow);">Agile &amp; Scrum-Mythen</div>
+            </div>
+          </div>
+        </div>
+
+        <button id="prestart-launch-btn" class="btn btn-primary" style="height: 55px; font-size: 1.25rem; width: 100%; max-width: 400px; margin: 0 auto; display: block;">
+          ⚡ Präsentation starten ⚡
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. GAME PLAY VIEW -->
+    <section id="view-game" class="view-container">
+      <div class="game-layout">
+        
+        <!-- Links: Die projizierte Leinwand -->
+        <div class="projector-screen-container">
+          <div class="projector-screen">
+            <div id="projector-inner" class="projector-inner">
+              <!-- Hier wird die generierte Folie gerendert -->
+            </div>
+          </div>
+        </div>
+        
+        <!-- Rechts: HUD für den Presenter -->
+        <aside class="panel hud-panel">
+          <div>
+            <div class="status-row">
+              <div class="current-speaker">
+                <span>Referent</span>
+                <span id="speaker-name-display">Alex</span>
+              </div>
+              
+              <!-- Custom Circle SVG Timer -->
+              <div class="timer-box">
+                <svg class="timer-circle" id="timer-circle-svg" viewBox="0 0 80 80">
+                  <circle class="bg" cx="40" cy="40" r="35" />
+                  <circle class="progress" id="timer-progress" cx="40" cy="40" r="35" />
+                </svg>
+                <div class="timer-value" id="timer-value">45</div>
+              </div>
+            </div>
+            
+            <div style="margin: 1.5rem 0; display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--text-muted);">
+              <span>Fortschritt</span>
+              <span style="font-weight: 700; color: #fff;"><span id="current-slide-num">1</span> / <span id="total-slide-num">5</span></span>
+            </div>
+            
+            <!-- Impro-Herausforderung -->
+            <div class="challenge-box">
+              <h4>Impro-Herausforderung</h4>
+              <p class="challenge-text" id="improv-challenge-text">Erkläre diese Folie ausschließlich im Flüsterton.</p>
+            </div>
+          </div>
+          
+          <div class="controls-box">
+            <div class="controls-row">
+              <button id="prev-slide-btn" class="btn btn-secondary">◀ Zurück</button>
+              <button id="next-slide-btn" class="btn btn-secondary">Weiter ▶</button>
+            </div>
+            <button id="skip-timer-btn" class="btn btn-secondary" style="border-color: rgba(0, 240, 255, 0.2); color: var(--secondary);">
+              ⏩ Timer beschleunigen
+            </button>
+            <button id="end-presentation-btn" class="btn btn-danger" style="margin-top: 0.5rem;">
+              ⏹ Präsentation beenden
+            </button>
+          </div>
+        </aside>
+        
+      </div>
+    </section>
+
+    <!-- 3. VOTING VIEW -->
+    <section id="view-voting" class="view-container">
+      <div class="panel voting-container">
+        <div class="voting-header">
+          <h1>Präsentation bewerten</h1>
+          <p class="subtitle">Bewerte die Improvisationskunst von <strong id="voting-presenter-name" style="color: var(--secondary);">Alex</strong>.</p>
+        </div>
+        
+        <div class="rating-cards">
+          <!-- Confidence -->
+          <div class="rating-row">
+            <div class="rating-info">
+              <label>Auftreten &amp; Vortrag</label>
+              <span>Traten sie selbstsicher auf, hielten Blickkontakt und sprachen flüssig?</span>
+            </div>
+            <div class="star-rating" data-rating-cat="confidence">
+              <span class="star" data-val="5">☆</span>
+              <span class="star" data-val="4">☆</span>
+              <span class="star" data-val="3">☆</span>
+              <span class="star" data-val="2">☆</span>
+              <span class="star" data-val="1">☆</span>
+            </div>
+          </div>
+          
+          <!-- Logic / Believability -->
+          <div class="rating-row">
+            <div class="rating-info">
+              <label>Absurde Logik &amp; Argumente</label>
+              <span>Wurden die unsinnigen Folien logisch und überzeugend erklärt?</span>
+            </div>
+            <div class="star-rating" data-rating-cat="logic">
+              <span class="star" data-val="5">☆</span>
+              <span class="star" data-val="4">☆</span>
+              <span class="star" data-val="3">☆</span>
+              <span class="star" data-val="2">☆</span>
+              <span class="star" data-val="1">☆</span>
+            </div>
+          </div>
+          
+          <!-- Comedy / Creativity -->
+          <div class="rating-row">
+            <div class="rating-info">
+              <label>Humor &amp; Schlagfertigkeit</label>
+              <span>Brachten sie das Publikum zum Lachen oder hatten sie kreative Einfälle?</span>
+            </div>
+            <div class="star-rating" data-rating-cat="comedy">
+              <span class="star" data-val="5">☆</span>
+              <span class="star" data-val="4">☆</span>
+              <span class="star" data-val="3">☆</span>
+              <span class="star" data-val="2">☆</span>
+              <span class="star" data-val="1">☆</span>
+            </div>
+          </div>
+        </div>
+        
+        <button id="submit-votes-btn" class="btn btn-primary" style="margin-top: 1.5rem; height: 50px; font-size: 1.1rem; width: 100%;">
+          Bewertung absenden &amp; Weiter
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. SCOREBOARD VIEW -->
+    <section id="view-scoreboard" class="view-container">
+      <div class="panel scoreboard-container">
+        <div class="scoreboard-header">
+          <h1>Turnier-Rangliste</h1>
+          <p class="subtitle">Hier sind die Ergebnisse der aktuellen Präsentationsrunde.</p>
+        </div>
+        
+        <div class="leaderboard" id="leaderboard-box">
+          <!-- Wird per JS befüllt -->
+        </div>
+        
+        <div style="display: flex; gap: 1rem; margin-top: 1.5rem; justify-content: center;">
+          <button id="btn-restart" class="btn btn-primary" style="flex: 1; max-width: 300px; height: 50px;">
+            🔄 Nächste Runde spielen
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>Unterstützt durch CSS Glassmorphismus-Module &amp; Web Audio Synth. Bereit für lustige Spieleabende.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="slides-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
